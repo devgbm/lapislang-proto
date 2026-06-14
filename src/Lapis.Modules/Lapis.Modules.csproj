@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Lapis.Semantics\Lapis.Semantics.csproj" />
+    <ProjectReference Include="..\Lapis.Syntax\Lapis.Syntax.csproj" />
+    <ProjectReference Include="..\Lapis.Diagnostics\Lapis.Diagnostics.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

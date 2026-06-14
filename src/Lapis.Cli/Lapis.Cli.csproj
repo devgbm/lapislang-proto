@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Lapis.Diagnostics\Lapis.Diagnostics.csproj" />
+    <ProjectReference Include="..\Lapis.Syntax\Lapis.Syntax.csproj" />
+    <ProjectReference Include="..\Lapis.Semantics\Lapis.Semantics.csproj" />
+    <ProjectReference Include="..\Lapis.Generics\Lapis.Generics.csproj" />
+    <ProjectReference Include="..\Lapis.CodeGen\Lapis.CodeGen.csproj" />
+    <ProjectReference Include="..\Lapis.Modules\Lapis.Modules.csproj" />
+    <ProjectReference Include="..\Lapis.StdLib\Lapis.StdLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0-preview.5.26302.115" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Lapis.Cli</RootNamespace>
+    <AssemblyName>lapis</AssemblyName>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lapis.Cli/Lapis.Cli.csproj" />
+    <Project Path="src/Lapis.CodeGen/Lapis.CodeGen.csproj" />
+    <Project Path="src/Lapis.Diagnostics/Lapis.Diagnostics.csproj" />
+    <Project Path="src/Lapis.Generics/Lapis.Generics.csproj" />
+    <Project Path="src/Lapis.Modules/Lapis.Modules.csproj" />
+    <Project Path="src/Lapis.Semantics/Lapis.Semantics.csproj" />
+    <Project Path="src/Lapis.StdLib/Lapis.StdLib.csproj" />
+    <Project Path="src/Lapis.Syntax/Lapis.Syntax.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lapis.Tests/Lapis.Tests.csproj" />
+  </Folder>
+</Solution>
