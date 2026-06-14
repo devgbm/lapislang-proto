@@ -55,6 +55,26 @@ in spec §2, producing a token stream consumable by the Phase 3 parser.
    - Interpolation tests covering nested expressions and nested strings
      inside `${...}`.
 
+## Implementation notes (as built)
+
+- **String interpolation token sequence.** Every string literal — whether or
+  not it contains interpolation — lexes to the flat sequence
+  `StringStart, { StringText | (InterpStart, ...tokens..., InterpEnd) }, StringEnd`.
+  A plain `"hello"` is `StringStart, StringText("hello"), StringEnd`. An
+  interpolated `"a${b}c"` is `StringStart, StringText("a"), InterpStart,
+  Identifier(b), InterpEnd, StringText("c"), StringEnd`. `StringText` segments
+  may be empty (e.g. `"${x}"` has an empty leading and trailing `StringText`).
+  Tokens between `InterpStart`/`InterpEnd` are ordinary tokens for the
+  embedded expression — including nested strings, which recursively follow
+  the same shape, and nested `{ }` blocks (e.g. `match` arms), which the
+  lexer tracks via a per-interpolation brace-depth counter so only the
+  matching depth-0 `}` ends the interpolation.
+- **Range vs. decimal point.** `.` immediately followed by another `.` is
+  always the range operator (`..`/`..=`), never part of a number. A numeral
+  only gains a fractional part if `.` is immediately followed by a digit, so
+  `1.` lexes as `IntLiteral(1)` then `Dot`, while `1.0` lexes as a single
+  `DecLiteral`.
+
 ## Design notes
 
 - Implement as a hand-written, allocation-light scanner (no regex for the
